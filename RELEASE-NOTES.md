@@ -1,4 +1,6 @@
-# KPasslane v1.0.16
+# KPasslane v1.0.18
+
+- Preserve the approved monochrome symbol and use Portlane-style native icon packaging to address macOS icon wrapping.
 
 - Refined black-and-white icon with a 15% smaller, centered symbol and matched outer tile.
 - One automatic workflow per release tag; pull requests retain Linux validation and manual preview builds remain available.

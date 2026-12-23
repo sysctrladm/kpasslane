@@ -62,6 +62,9 @@ mounted=1
 "$py" Scripts/dmg-layout.py verify "$mount_dir"
 [[ $(/usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' "$mount_dir/KPasslane.app/Contents/Info.plist") == ir.rootprompt.kpasslane ]]
 codesign --verify --strict --verbose=2 "$mount_dir/KPasslane.app"
+[[ $(/usr/libexec/PlistBuddy -c 'Print :CFBundleIconFile' "$mount_dir/KPasslane.app/Contents/Info.plist") == AppIcon ]]
+test -s "$mount_dir/KPasslane.app/Contents/Resources/AppIcon.icns"
+cmp dist/KPasslane.app/Contents/Resources/AppIcon.icns "$mount_dir/KPasslane.app/Contents/Resources/AppIcon.icns"
 lipo "$mount_dir/KPasslane.app/Contents/MacOS/KPasslane" -verify_arch arm64 x86_64
 detach_image
 mv "$work/KPasslane-Universal.dmg" "$root/dist/KPasslane-Universal.dmg"

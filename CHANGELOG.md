@@ -1,3 +1,7 @@
+# v1.0.18
+
+- Preserve the approved Option A symbol; use the Portlane outer silhouette for the macOS icon and generate the ICNS with native Apple tools. Verify the bundled icon in the final DMG. This targets macOS legacy icon wrapping; Finder rendering still requires visual validation.
+
 # v1.0.16
 
 - Refine the monochrome unlock-and-export icon: reduce the symbol by 15%, center it and align the outer tile with Soundlane and Mailane. Update SVG, PNG and ICNS artwork together.

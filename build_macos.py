@@ -10,6 +10,22 @@ def verify_arch(binary, *architectures):
     run('lipo', binary, '-verify_arch', *architectures)
 
 
+def build_app_icon(source, resources, iconset):
+    # Match Portlane's native macOS icon generation pipeline.
+    if iconset.exists():
+        shutil.rmtree(iconset)
+    iconset.mkdir(parents=True)
+    for size in (16, 32, 128, 256, 512):
+        for scale in (1, 2):
+            suffix = '@2x' if scale == 2 else ''
+            output = iconset / f'icon_{size}x{size}{suffix}.png'
+            run('sips', '-z', size * scale, size * scale, source, '--out', output)
+    destination = resources / 'AppIcon.icns'
+    run('iconutil', '-c', 'icns', iconset, '-o', destination)
+    if not destination.is_file() or not destination.stat().st_size:
+        raise RuntimeError('Missing or empty macOS application icon')
+
+
 def main():
     version = sys.argv[1]
     if not re.fullmatch(r'\d+\.\d+\.\d+', version):
@@ -38,8 +54,8 @@ def main():
     run('lipo','-create',slices/'arm64',slices/'x86_64','-output',executable)
     executable.chmod(0o755)
     verify_arch(executable, 'arm64', 'x86_64')
-    shutil.copy('Exporter.icns',resources/'Exporter.icns')
-    plist=dict(CFBundleIdentifier='ir.rootprompt.kpasslane',CFBundleName='KPasslane',CFBundleDisplayName='KPasslane',CFBundleExecutable='KPasslane',CFBundlePackageType='APPL',CFBundleInfoDictionaryVersion='6.0',CFBundleShortVersionString=version,CFBundleVersion=version,CFBundleIconFile='Exporter.icns',LSApplicationCategoryType='public.app-category.utilities',LSMinimumSystemVersion='15.0',NSHighResolutionCapable=True,NSHumanReadableCopyright='Copyright © 2026 sysctrladm')
+    build_app_icon(P('AppIcon-macOS.png'), resources, P('build/AppIcon.iconset'))
+    plist=dict(CFBundleIdentifier='ir.rootprompt.kpasslane',CFBundleName='KPasslane',CFBundleDisplayName='KPasslane',CFBundleExecutable='KPasslane',CFBundlePackageType='APPL',CFBundleInfoDictionaryVersion='6.0',CFBundleShortVersionString=version,CFBundleVersion=version,CFBundleIconFile='AppIcon',LSApplicationCategoryType='public.app-category.utilities',LSMinimumSystemVersion='15.0',NSHighResolutionCapable=True,NSHumanReadableCopyright='Copyright © 2026 sysctrladm')
     with (app/'Contents/Info.plist').open('wb') as f: plistlib.dump(plist,f)
     # Retain third-party notices from downloaded Rust crates (no Python packages in bundle).
     meta=json.loads(subprocess.check_output(['cargo','metadata','--locked','--format-version','1'],text=True)); notices=resources/'Third-party notices';notices.mkdir(exist_ok=True)
