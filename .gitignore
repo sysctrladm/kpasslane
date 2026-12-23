@@ -1,0 +1,25 @@
+.DS_Store
+/target/
+/build/
+/dist/
+/output/
+__pycache__/
+*.pyc
+*.kdbx
+*.key
+*.keyx
+*.csv
+*.dmg
+*.zip
+
+# Additional sensitive exports and credentials
+*.kdb
+*.xml
+*.json
+*.p12
+*.p8
+.env
+.env.*
+.venv/
+*.app/
+*.dSYM/
