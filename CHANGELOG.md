@@ -1,3 +1,8 @@
+# v1.0.12
+
+- Adopt the RootPrompt macOS bundle identifier `ir.rootprompt.kpasslane` for application metadata, signing and DMG verification.
+- Fix Apple `lipo` argument order when verifying thin and universal binaries; add Linux preflight regression tests.
+
 # v1.0.10
 
 - Run routine checks on Linux and reserve a single macOS runner for tagged releases and manual preview builds.

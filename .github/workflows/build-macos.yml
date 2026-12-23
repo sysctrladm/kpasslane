@@ -25,6 +25,8 @@ jobs:
           python-version: '3.12'
       - name: Validate release version and committed lockfile
         run: python Scripts/check-version.py
+      - name: Check macOS build command arguments
+        run: python -m unittest -v test_build_macos
       - name: Prepare stable Rust and locked dependencies
         run: |
           set -euo pipefail

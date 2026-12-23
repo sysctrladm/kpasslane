@@ -3,7 +3,7 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 [[ $(uname -s) == Darwin ]] || { echo 'Packaging must run on macOS.' >&2; exit 1; }
 test -d dist/KPasslane.app
-[[ $(/usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' dist/KPasslane.app/Contents/Info.plist) == sysctrladm.kdbx.exporter ]]
+[[ $(/usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' dist/KPasslane.app/Contents/Info.plist) == ir.rootprompt.kpasslane ]]
 root=$PWD
 rm -f dist/KPasslane-Universal.zip dist/KPasslane-Universal.dmg dist/SHA256SUMS.txt
 work=$(mktemp -d)
@@ -60,7 +60,7 @@ mkdir -p "$mount_dir"
 hdiutil attach "$work/KPasslane-Universal.dmg" -readonly -nobrowse -noautoopen -owners off -mountpoint "$mount_dir"
 mounted=1
 "$py" Scripts/dmg-layout.py verify "$mount_dir"
-[[ $(/usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' "$mount_dir/KPasslane.app/Contents/Info.plist") == sysctrladm.kdbx.exporter ]]
+[[ $(/usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' "$mount_dir/KPasslane.app/Contents/Info.plist") == ir.rootprompt.kpasslane ]]
 codesign --verify --strict --verbose=2 "$mount_dir/KPasslane.app"
 lipo "$mount_dir/KPasslane.app/Contents/MacOS/KPasslane" -verify_arch arm64 x86_64
 detach_image

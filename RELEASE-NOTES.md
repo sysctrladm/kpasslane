@@ -1,4 +1,7 @@
-# KPasslane v1.0.10
+# KPasslane v1.0.12
+
+- New macOS bundle identifier `ir.rootprompt.kpasslane`; previous app-specific preferences or permissions may not carry over.
+- Fix Apple `lipo` argument order when verifying thin and universal binaries; add Linux preflight regression tests.
 
 - New monochrome unlock-and-export identity and Portlane-style Finder installer (from v1.0.8).
 - Universal Intel and Apple Silicon DMG.
