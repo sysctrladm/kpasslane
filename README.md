@@ -108,7 +108,7 @@ For developers, the [build and release instructions](BUILD-INSTRUCTIONS.md) desc
 
 ## Releases and validation
 
-Pushes to `main` and pull requests run Linux source and Rust engine checks. Matching even-numbered patch tags (for example, `v1.0.10`, `v1.0.12`) trigger the universal macOS build after those checks pass. The workflow compiles both architecture slices, signs the application, runs synthetic export parity tests and verifies the packaged DMG before publishing it. Only the universal DMG is attached as a release asset; GitHub also generates its own source archives.
+Pull requests run Linux source and Rust engine checks. A plain push to `main` does not start a workflow. Matching even-numbered patch tags (for example, `v1.0.16`, `v1.0.18`) trigger one release workflow with Linux validation followed by the universal macOS build. The workflow compiles both architecture slices, signs the application, runs synthetic export parity tests and verifies the packaged DMG before publishing it. Only the universal DMG is attached as a release asset; GitHub also generates its own source archives.
 
 The Intel slice is runtime-tested under Rosetta when available. Otherwise, it is cross-compiled and architecture-verified. Native Intel hardware, GUI behavior, Finder mounting and destination password-manager import behavior still require manual validation. See [GitHub Releases](https://github.com/sysctrladm/kpasslane/releases) for available downloads.
 

@@ -1,4 +1,7 @@
-# KPasslane v1.0.14
+# KPasslane v1.0.16
+
+- Refined black-and-white icon with a 15% smaller, centered symbol and matched outer tile.
+- One automatic workflow per release tag; pull requests retain Linux validation and manual preview builds remain available.
 
 - Adaptive black-and-white export interface with high-contrast primary actions and monochrome success and error symbols. Native system dialogs retain their own styling.
 

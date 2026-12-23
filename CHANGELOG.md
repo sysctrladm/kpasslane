@@ -1,3 +1,8 @@
+# v1.0.16
+
+- Refine the monochrome unlock-and-export icon: reduce the symbol by 15%, center it and align the outer tile with Soundlane and Mailane. Update SVG, PNG and ICNS artwork together.
+- Trigger automatic release workflows only on version tags; retain Linux pull-request checks and manual preview builds.
+
 # v1.0.14
 
 - Use adaptive monochrome primary actions and status symbols in the export interface. Follow macOS light and dark appearance; system file dialogs retain native styling.
