@@ -1,4 +1,6 @@
-# KPasslane v1.0.18
+# KPasslane v1.0.20
+
+- Increase the approved unlock-and-export symbol stroke from 6 to 9 units (+50%), retaining its centerline geometry, placement and existing macOS icon silhouette.
 
 - Preserve the approved monochrome symbol and use Portlane-style native icon packaging to address macOS icon wrapping.
 

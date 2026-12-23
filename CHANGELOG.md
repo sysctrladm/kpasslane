@@ -1,3 +1,7 @@
+# v1.0.20
+
+- Increase the approved unlock-and-export symbol stroke from 6 to 9 units (+50%), retaining its centerline geometry, placement and existing macOS icon silhouette.
+
 # v1.0.18
 
 - Preserve the approved Option A symbol; use the Portlane outer silhouette for the macOS icon and generate the ICNS with native Apple tools. Verify the bundled icon in the final DMG. This targets macOS legacy icon wrapping; Finder rendering still requires visual validation.
