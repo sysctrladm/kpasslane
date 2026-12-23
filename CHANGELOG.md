@@ -1,3 +1,9 @@
+# v1.0.10
+
+- Run routine checks on Linux and reserve a single macOS runner for tagged releases and manual preview builds.
+- Cross-compile both slices; preserve native regression, parity and DMG checks.
+- Group weekly GitHub Actions dependency updates and cancel superseded development runs.
+
 # v1.0.8
 
 Rebrand as KPasslane; universal DMG and Portlane-style installer.

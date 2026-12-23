@@ -48,7 +48,7 @@ All conversion is local. The application has no intentional network requests, an
 
 ## Build and release
 
-GitHub Actions tests both native slices, merges them with lipo, signs the universal app and verifies the DMG. See [BUILD-INSTRUCTIONS.md](BUILD-INSTRUCTIONS.md).
+GitHub Actions runs Linux checks for pushes and pull requests. Release tags and manual builds use one Apple Silicon macOS runner to cross-compile both slices, test the final universal app natively (and through Rosetta if available), sign it and verify the DMG. Intel native runtime testing is not guaranteed. See [BUILD-INSTRUCTIONS.md](BUILD-INSTRUCTIONS.md).
 
 ## License
 
