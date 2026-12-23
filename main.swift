@@ -77,6 +77,37 @@ private enum ExportPage {
     case failure(String)
 }
 
+// Keep primary actions monochrome regardless of the user's system accent.
+// Explicit foreground/background pairs preserve contrast in both appearances.
+private struct MonochromeProminentButtonStyle: ButtonStyle {
+    @Environment(\.colorScheme) private var colorScheme
+    @Environment(\.isEnabled) private var isEnabled
+    @Environment(\.controlSize) private var controlSize
+    @Environment(\.isFocused) private var isFocused
+
+    func makeBody(configuration: Configuration) -> some View {
+        let fill: Color = colorScheme == .dark ? .white : .black
+        let ink: Color = colorScheme == .dark ? .black : .white
+        let large = controlSize == .large
+        let shape = RoundedRectangle(cornerRadius: 8)
+        return configuration.label
+            .font((large ? Font.body : Font.callout).weight(.medium))
+            .foregroundStyle(ink)
+            .padding(.horizontal, large ? 17 : 13)
+            .padding(.vertical, large ? 8 : 6)
+            .background(fill.opacity(configuration.isPressed ? 0.78 : 1), in: shape)
+            .contentShape(shape)
+            .opacity(isEnabled ? 1 : 0.40)
+            .overlay {
+                if isFocused && isEnabled {
+                    shape.strokeBorder(Color.primary, lineWidth: 2)
+                        .padding(-3)
+                        .allowsHitTesting(false)
+                }
+            }
+    }
+}
+
 private struct ExportView: View {
     @State private var database: URL?
     @State private var keyfile: URL?
@@ -112,7 +143,7 @@ private struct ExportView: View {
                         .foregroundStyle(.secondary)
                     Spacer(minLength: 8)
                     Button("Export…") { showWarning = true }
-                        .buttonStyle(.borderedProminent)
+                        .buttonStyle(MonochromeProminentButtonStyle())
                         .keyboardShortcut(.defaultAction)
                         .disabled(!ready)
                 }
@@ -128,6 +159,7 @@ private struct ExportView: View {
         }
         .frame(width: 550, height: 400)
         .background(.background)
+        .tint(Color.primary)
         .alert("Export unencrypted data?", isPresented: $showWarning) {
             Button("Continue") { saveAndExport() }
             Button("Cancel", role: .cancel) { }
@@ -161,13 +193,13 @@ private struct ExportView: View {
             VStack(spacing: 13) {
                 Image(systemName: "checkmark.circle.fill")
                     .font(.system(size: 56, weight: .regular))
-                    .foregroundStyle(.green).accessibilityHidden(true)
+                    .foregroundStyle(.primary).accessibilityHidden(true)
                 Text("Export Successful").font(.title2.weight(.semibold))
                 Text(completed.summary).foregroundStyle(.secondary)
                     .multilineTextAlignment(.center)
                 HStack(spacing: 12) {
                     Image(systemName: "doc.fill")
-                        .font(.system(size: 26)).foregroundStyle(Color.accentColor)
+                        .font(.system(size: 26)).foregroundStyle(Color.primary)
                         .accessibilityHidden(true)
                     VStack(alignment: .leading, spacing: 4) {
                         Text(completed.destination.lastPathComponent)
@@ -192,7 +224,7 @@ private struct ExportView: View {
                 Button("Show in Finder") {
                     NSWorkspace.shared.activateFileViewerSelecting([completed.destination])
                 }
-                .buttonStyle(.borderedProminent)
+                .buttonStyle(MonochromeProminentButtonStyle())
                 .keyboardShortcut(.defaultAction)
             }
             .padding(.horizontal, 22).padding(.vertical, 13)
@@ -204,7 +236,7 @@ private struct ExportView: View {
             VStack(spacing: 14) {
                 Image(systemName: "xmark.circle.fill")
                     .font(.system(size: 56, weight: .regular))
-                    .foregroundStyle(.red).accessibilityHidden(true)
+                    .foregroundStyle(.primary).accessibilityHidden(true)
                 Text("Export Failed").font(.title2.weight(.semibold))
                 Text(message).font(.body).foregroundStyle(.secondary)
                     .multilineTextAlignment(.center)
@@ -225,7 +257,7 @@ private struct ExportView: View {
                     navigate(.configure)
                     if !keyOnly { passwordFocused = true }
                 }
-                .buttonStyle(.borderedProminent)
+                .buttonStyle(MonochromeProminentButtonStyle())
                 .keyboardShortcut(.defaultAction)
             }
             .padding(.horizontal, 22).padding(.vertical, 13)
@@ -258,13 +290,13 @@ private struct ExportView: View {
             Text("Choose a .kdbx file or drop one here.")
                 .foregroundStyle(.secondary)
             Button("Choose Database…") { chooseDatabase() }
-                .controlSize(.large).buttonStyle(.borderedProminent)
+                .controlSize(.large).buttonStyle(MonochromeProminentButtonStyle())
                 .keyboardShortcut("o", modifiers: .command)
                 .padding(.top, 5)
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .padding(30)
-        .background(dragging ? Color.accentColor.opacity(0.08) : Color.clear)
+        .background(dragging ? Color.primary.opacity(0.08) : Color.clear)
         .dropDestination(for: URL.self) { urls, _ in accept(urls.first) } isTargeted: { dragging = $0 }
     }
     private func editor(_ url: URL) -> some View {
@@ -282,7 +314,7 @@ private struct ExportView: View {
                     .keyboardShortcut("o", modifiers: .command)
             }
             .padding(.vertical, 4)
-            .background(dragging ? Color.accentColor.opacity(0.08) : Color.clear)
+            .background(dragging ? Color.primary.opacity(0.08) : Color.clear)
             .dropDestination(for: URL.self) { urls, _ in accept(urls.first) } isTargeted: { dragging = $0 }
             Divider()
             Grid(alignment: .leading, horizontalSpacing: 14, verticalSpacing: 13) {

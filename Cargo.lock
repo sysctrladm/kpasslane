@@ -497,7 +497,7 @@ dependencies = [
 
 [[package]]
 name = "kdbx-exporter-engine"
-version = "1.0.12"
+version = "1.0.14"
 dependencies = [
  "base64 0.22.1",
  "chrono",

@@ -1,4 +1,6 @@
-# KPasslane v1.0.12
+# KPasslane v1.0.14
+
+- Adaptive black-and-white export interface with high-contrast primary actions and monochrome success and error symbols. Native system dialogs retain their own styling.
 
 - New macOS bundle identifier `ir.rootprompt.kpasslane`; previous app-specific preferences or permissions may not carry over.
 - Fix Apple `lipo` argument order when verifying thin and universal binaries; add Linux preflight regression tests.

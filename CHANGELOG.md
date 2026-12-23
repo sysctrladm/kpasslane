@@ -1,3 +1,7 @@
+# v1.0.14
+
+- Use adaptive monochrome primary actions and status symbols in the export interface. Follow macOS light and dark appearance; system file dialogs retain native styling.
+
 # v1.0.12
 
 - Adopt the RootPrompt macOS bundle identifier `ir.rootprompt.kpasslane` for application metadata, signing and DMG verification.
